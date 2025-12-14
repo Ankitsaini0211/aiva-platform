@@ -1,0 +1,17 @@
+{
+    "name": "AI Communication Platform",
+    "short_name": "AI Platform",
+    "description": "AI-Powered Communication Platform with Real-time Messaging, Video Calls, and Smart Scheduling",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#1976d2",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/vite.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

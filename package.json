@@ -1,0 +1,31 @@
+{
+  "name": "ai-communication-platform",
+  "version": "1.0.0",
+  "description": "Unified AI-powered communication and productivity platform",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:user\" \"npm run dev:web\"",
+    "dev:auth": "cd services/auth-service && npm run start:dev",
+    "dev:user": "cd services/user-service && npm run start:dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:mobile": "cd apps/mobile && npx expo start",
+    "build": "npm run build --workspaces",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "db:migrate": "psql $DATABASE_URL -f database/migrations/001_initial_schema.sql"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
